@@ -26,7 +26,7 @@
                 // 获取参数 (注意：这里去除了首尾空格)
                 let productId = (urlParams.get('product_id') || '').trim();
                 let shopAppid = (urlParams.get('shop_appid') || '').trim();
-                let myId = (urlParams.get('id') || '').trim(); // 你的追踪ID
+                let myId = (urlParams.get('invite_code') || '').trim(); // 你的追踪ID
 
                 // 调试用：可以在手机浏览器控制台看参数是否获取正确
                 console.log('Params:', { productId, shopAppid, myId });
