@@ -1,0 +1,30 @@
+<!-- index.html -->
+<!DOCTYPE html>
+<html>
+<head>
+    <title>图片查看器</title>
+    <style>
+        body { margin: 0; padding: 0; background: #000; display: flex; justify-content: center; align-items: center; height: 100vh; }
+        img { max-width: 90%; max-height: 90%; object-fit: contain; }
+    </style>
+</head>
+<body>
+    <script>
+        // 1. 获取URL中的参数 (source_url)
+        const urlParams = new URLSearchParams(window.location.search);
+        const sourceUrl = urlParams.get('source_url');
+        const id = urlParams.get('id'); // 你可以获取其他参数做统计
+
+        // 2. 如果有图片地址，就显示图片
+        if (sourceUrl) {
+            const img = document.createElement('img');
+            img.src = decodeURIComponent(sourceUrl); // 解码URL
+            document.body.appendChild(img);
+            
+            // 这里你可以发送请求记录日志，比如 console.log("扫码ID:", id);
+        } else {
+            document.body.innerHTML = "<p style='color:#fff;'>没有找到图片</p>";
+        }
+    </script>
+</body>
+</html>
