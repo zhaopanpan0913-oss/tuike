@@ -3,28 +3,33 @@
 <head>
     <meta charset="UTF-8">
     <title>跳转中...</title>
-    <style>
-        body { font-family: sans-serif; padding: 20px; text-align: center; background: #f0f0f0; }
-        .spinner { border: 4px solid #f3f3f3; border-top: 4px solid #3498db; border-radius: 50%; width: 30px; height: 30px; animation: spin 1s linear infinite; margin: 20px auto; }
-        @keyframes spin { 0% { transform: rotate(0deg); } 100% { transform: rotate(360deg); } }
-    </style>
 </head>
 <body>
-    <div class="spinner"></div>
-    <p>正在跳转，请稍候...</p>
     <script>
-        // 1. 获取URL中的参数
+        // 1. 获取所有需要的参数
         const urlParams = new URLSearchParams(window.location.search);
         
-        // 我们用 'target_url' 这个参数来表示要跳转的目标
-        const targetUrl = urlParams.get('target_url');
+        // 核心参数（用于跳转）
+        const productId = urlParams.get('product_id'); 
+        const shopAppid = urlParams.get('shop_appid'); 
         
-        // 2. 如果有目标链接，就跳转
-        if (targetUrl) {
-            // 解码URL并跳转
-            window.location.href = decodeURIComponent(targetUrl);
+        // 👇 你的自定义追踪参数
+        const myId = urlParams.get('invite_code'); // 比如 id=12
+
+        // 2. 基础跳转链接
+        let targetUrl = `plugin-private://${shopAppid}/pages/productDetail/productDetail?productId=${productId}`;
+
+        // 3. 👇 如果有你的自定义参数，就把它拼上去
+        if (myId) {
+            // 注意：这里使用 & 符号拼接，微信会把这些参数透传给商品详情页
+            targetUrl += `&id=${myId}`;
+        }
+
+        // 4. 执行跳转
+        if (productId && shopAppid) {
+            window.location.href = targetUrl;
         } else {
-            document.body.innerHTML = "<p style='color:red;'>错误：未指定跳转地址</p>";
+            alert("参数错误");
         }
     </script>
 </body>
